@@ -15,13 +15,13 @@ public class Transfer implements Runnable {
 
     @Override
     public void run() {
-        synchronized (accountFrom.hashCode() < accountTo.hashCode() ? accountFrom : accountTo) {
+        synchronized (accountFrom.getAccountNumber() < accountTo.getAccountNumber() ? accountFrom : accountTo) {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            synchronized (accountTo.hashCode() > accountFrom.hashCode() ? accountTo : accountFrom) {
+            synchronized (accountTo.getAccountNumber() > accountFrom.getAccountNumber() ? accountTo : accountFrom) {
                 if (accountFrom.getBalance() >= amount) {
                     accountFrom.credit(amount);
                     accountTo.debit(amount);
