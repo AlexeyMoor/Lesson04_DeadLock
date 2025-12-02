@@ -33,7 +33,6 @@ public class Account {
         return accountNumber == account.accountNumber;
     }
 
-
     @Override
     public int hashCode() {
         return Objects.hashCode(accountNumber);
